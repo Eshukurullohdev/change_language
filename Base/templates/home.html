@@ -1,0 +1,38 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{% get_current_language as LANGUAGE_CODE %}{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans "Home" %}</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+    <div class="bg-white p-6 rounded-lg shadow-md w-96">
+        <form action="{% url 'set_language' %}" method="post" class="mb-4">
+            {% csrf_token %}
+
+            <select
+                name="language"
+                onchange="this.form.submit()"
+                class="w-full border rounded p-2"
+            >
+                <option value="uz">O'zbek</option>
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+            </select>
+        </form>
+
+        <h1 class="text-2xl font-bold mb-2">
+            {% trans "hello" %}
+        </h1>
+
+        <p class="text-gray-600">
+            {% trans "qalesan" %}
+        </p>
+    </div>
+
+</body>
+</html>
